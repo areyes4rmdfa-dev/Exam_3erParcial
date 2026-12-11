@@ -1,0 +1,10 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.sql.*"%>
+<%@include file="conexion.jsp"%>
+<%
+String id=request.getParameter("id"); ResultSet rs=null; PreparedStatement ps=null;
+String titulo="",categoria="",descripcion="",contenido="",imagen="img/ia-generativa.svg"; boolean encontrado=false;
+try{if(conn!=null&&id!=null){ps=conn.prepareStatement("SELECT c.titulo,c.descripcion,c.contenido,c.imagen,cat.nombre AS categoria FROM contenidos c INNER JOIN categorias cat ON c.id_categoria=cat.id_categoria WHERE c.id_contenido=? AND c.estado=1");ps.setInt(1,Integer.parseInt(id));rs=ps.executeQuery();if(rs.next()){encontrado=true;titulo=rs.getString("titulo");categoria=rs.getString("categoria");descripcion=rs.getString("descripcion");contenido=rs.getString("contenido");String im=rs.getString("imagen");if(im!=null&&!im.trim().isEmpty())imagen=im;else if("Tips y Consejos".equals(categoria))imagen="img/tips-ia.svg";else if("Normatividades".equals(categoria))imagen="img/normas-ia.svg";}}}catch(Exception e){application.log("Error al consultar detalle",e);}finally{try{if(rs!=null)rs.close();}catch(Exception e){}try{if(ps!=null)ps.close();}catch(Exception e){}try{if(conn!=null)conn.close();}catch(Exception e){}}
+if(!encontrado){response.sendRedirect("index.jsp");return;}
+%>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title><%=h(titulo)%> - IA Aprende</title><link rel="stylesheet" href="css/bootstrap.min.css"><link rel="stylesheet" href="css/style.css"></head><body><nav class="topbar"><a class="brand" href="index.jsp">IA Aprende</a><div class="top-actions"><a href="index.jsp">Inicio</a><a href="login.jsp">Administrador</a></div></nav><div class="detail-page"><a href="index.jsp" class="back-link">← Volver al catálogo</a><div class="detail-card"><img src="<%=h(imagen)%>" alt="Imagen del contenido" class="detail-image"><div class="detail-copy"><span class="pill"><%=h(categoria)%></span><h1><%=h(titulo)%></h1><p><%=h(descripcion)%></p><div class="detail-note"><%=h(contenido).replace("\n","<br>")%></div></div></div></div></body></html>

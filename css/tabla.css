@@ -1,0 +1,5 @@
+body{background:#fff;font-family:Arial,Helvetica,sans-serif}
+table{background:#fff;text-align:left;border-collapse:collapse;width:100%}
+th,td{padding:10px;border:1px solid #aaa}
+thead{background:#eee;color:#222}
+tr:nth-child(even){background:#f7f7f7}

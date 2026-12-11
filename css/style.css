@@ -1,0 +1,54 @@
+/* IA Aprende - interfaz sencilla basada en los wireframes */
+:root{--ink:#252525;--muted:#666;--line:#bfc3c7;--soft:#f2f2f2;--white:#fff;--accent:#343434}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:14px}
+a{color:#222;text-decoration:none}a:hover{text-decoration:underline}
+.topbar{height:58px;background:#eee;border-bottom:1px solid #999;display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.brand{font-size:20px;font-weight:bold;color:#222}
+.top-actions{display:flex;gap:20px;align-items:center}.top-actions a{font-weight:bold}
+.app-shell{display:flex;min-height:calc(100vh - 58px)}
+.sidebar{width:220px;flex-shrink:0;background:#f2f2f2;border-right:1px solid #bbb;padding:24px 15px}
+.side-brand{font-size:20px;font-weight:bold;margin:0 8px 24px}
+.side-label{font-size:12px;color:#666;text-transform:uppercase;margin:18px 8px 8px}
+.side-link{display:block;padding:11px 10px;border:1px solid transparent;margin:3px 0;color:#222}
+.side-link:hover,.side-link.active{background:#e2e2e2;border-color:#bbb;text-decoration:none}
+.main-content{width:100%;padding:30px 38px;max-width:1400px;margin:0 auto}
+.welcome-box{border:1px solid #aaa;padding:25px;margin-bottom:22px;background:#fafafa}
+.welcome-box h1{font-size:27px;margin:0 0 10px}.welcome-box p{max-width:780px;line-height:1.6;margin:0;color:#555}
+.search-form{display:flex;gap:8px;max-width:760px;margin:22px 0}
+.form-control{border:1px solid #999;border-radius:2px;box-shadow:none;height:38px}
+.search-form input{flex:1}
+.category-row{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.category-row a{padding:9px 13px;border:1px solid #999;background:#f4f4f4}
+.section-title{font-size:21px;font-weight:bold;margin:28px 0 16px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.content-card{border:1px solid #aaa;background:#fff}
+.card-image{width:100%;height:145px;object-fit:cover;display:block;border-bottom:1px solid #aaa}
+.card-info{padding:14px}.card-info h3{font-size:17px;margin:9px 0}.card-info p{color:#555;line-height:1.5;min-height:42px}
+.pill{display:inline-block;border:1px solid #aaa;background:#eee;padding:4px 8px;font-size:11px}
+.text-link{font-weight:bold;text-decoration:underline}
+.btn-primary{background:#333;border-color:#333;color:#fff}.btn-primary:hover,.btn-primary:focus{background:#555;border-color:#555}
+.btn-default{border:1px solid #888;background:#eee}
+.btn-danger{background:#eee;color:#222;border-color:#888}
+.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:25px;background:#f4f4f4}
+.auth-card{width:100%;max-width:390px;background:#fff;border:1px solid #777;padding:28px}
+.auth-title{text-align:center;font-size:24px;font-weight:bold;margin:0 0 8px}
+.auth-sub{text-align:center;color:#555;margin:0 0 23px}
+.form-group{margin-bottom:16px}.form-group label{display:block;font-weight:bold;margin-bottom:6px}
+.auth-card .btn{margin-top:4px}.auth-foot{text-align:center;border-top:1px solid #ddd;margin-top:20px;padding-top:15px}
+.demo-access{text-align:center;color:#666;font-size:12px;margin:14px 0 0}
+.admin-page,.form-page,.detail-page{max-width:1120px;margin:35px auto;padding:0 25px}
+.admin-heading,.form-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.admin-heading h1,.form-heading h1{font-size:26px;margin:0 0 6px}.admin-heading p,.form-heading p{margin:0;color:#666}
+.panel-card{border:1px solid #aaa;background:#fff;padding:20px}
+table{background:#fff;width:100%}table th{background:#eee}
+.inline-form{display:inline-block;margin:0}
+.resource-form{max-width:650px}.resource-form textarea{height:auto}
+.form-actions{display:flex;gap:8px;margin-top:20px}
+.detail-card{border:1px solid #aaa;display:flex;gap:25px;padding:22px;margin-top:18px}
+.detail-image{width:300px;max-width:40%;object-fit:cover;border:1px solid #bbb}
+.detail-copy h1{font-size:27px;margin:14px 0}.detail-copy p{line-height:1.7;font-size:16px}
+.detail-note{border-top:1px solid #ddd;padding-top:14px;color:#666;font-size:13px!important}
+.back-link{display:inline-block;margin-bottom:12px;text-decoration:underline}
+.empty-state{border:1px solid #aaa;padding:25px;color:#555;grid-column:1/-1}
+@media(max-width:760px){.app-shell{display:block}.sidebar{width:100%;border-right:0;border-bottom:1px solid #aaa}.side-link{display:inline-block}.main-content{padding:22px 16px}.topbar{padding:0 12px}.detail-card{display:block}.detail-image{width:100%;max-width:none;margin-bottom:18px}.admin-heading{align-items:flex-start;flex-direction:column}}

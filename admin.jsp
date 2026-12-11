@@ -1,0 +1,15 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@page import="java.sql.*"%>
+<%@include file="conexion.jsp"%>
+<%
+if(!"ADMIN".equalsIgnoreCase((String)session.getAttribute("rol"))){response.sendRedirect("login.jsp");return;}
+String usuarioSesion=(String)session.getAttribute("usuario");
+PreparedStatement ps=null; ResultSet rs=null;
+%>
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Panel de administración - IA Aprende</title><link rel="stylesheet" href="css/bootstrap.min.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/tabla.css"></head><body>
+<nav class="topbar"><a class="brand" href="index.jsp">IA Aprende</a><div class="top-actions"><a href="index.jsp">Ver sitio</a><span><%=h(usuarioSesion)%></span><a href="cerrarSesion.jsp">Cerrar sesión</a></div></nav>
+<div class="admin-page"><div class="admin-heading"><div><h1>Panel de Administración</h1><p>Gestionar recursos de IA Aprende</p></div><a class="btn btn-primary" href="formularioRecurso.jsp">＋ Nuevo recurso</a></div>
+<%if("1".equals(request.getParameter("guardado"))){%><div class="alert alert-success">El recurso se guardó correctamente.</div><%}%><%if("1".equals(request.getParameter("eliminado"))){%><div class="alert alert-success">El recurso se eliminó correctamente.</div><%}%>
+<div class="panel-card"><div class="table-responsive"><table class="table table-bordered table-hover"><thead><tr><th>ID</th><th>Título</th><th>Categoría</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody>
+<%if(conn!=null){try{ps=conn.prepareStatement("SELECT c.id_contenido,c.titulo,c.descripcion,cat.nombre AS categoria FROM contenidos c INNER JOIN categorias cat ON c.id_categoria=cat.id_categoria ORDER BY c.id_contenido DESC");rs=ps.executeQuery();boolean hay=false;while(rs.next()){hay=true;%><tr><td><%=rs.getInt("id_contenido")%></td><td><%=h(rs.getString("titulo"))%></td><td><%=h(rs.getString("categoria"))%></td><td><%=h(rs.getString("descripcion"))%></td><td><a class="btn btn-default btn-sm" href="formularioRecurso.jsp?id=<%=rs.getInt("id_contenido")%>">Editar</a> <form class="inline-form" action="eliminarRecurso.jsp" method="post" onsubmit="return confirm('¿Eliminar este recurso?');"><input type="hidden" name="id" value="<%=rs.getInt("id_contenido")%>"><button class="btn btn-danger btn-sm" type="submit">Eliminar</button></form></td></tr><%}if(!hay){%><tr><td colspan="5">No hay recursos registrados.</td></tr><%}}catch(SQLException e){application.log("Error al listar contenidos",e);%><tr><td colspan="5">No se pudieron consultar los contenidos.</td></tr><%}finally{try{if(rs!=null)rs.close();}catch(Exception e){}try{if(ps!=null)ps.close();}catch(Exception e){}try{conn.close();}catch(Exception e){}}}else{%><tr><td colspan="5">No hay conexión con MySQL. Revisa conexion.jsp.</td></tr><%}%>
+</tbody></table></div></div><p class="back-link"><a href="index.jsp">← Volver al sitio</a></p></div></body></html>
